@@ -8,6 +8,8 @@
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
+    ./organice.nix
+    ./wow.nix
   ];
 
   # Bootloader.
@@ -157,9 +159,6 @@
   # Enable touchpad support (enabled default in most desktopManager).
   # services.xserver.libinput.enable = true;
 
-  # Docker
-  virtualisation.docker.enable = true;
-
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.bashbunni = {
     isNormalUser = true;
@@ -244,7 +243,7 @@
     element-web
     zed-editor
     bluez
-    docker
+    docker_29
     # emacs deps
     # make packages available to emacsclient (see nixos wiki's emacs docs)
     emacsPackages.pbcopy
@@ -270,6 +269,7 @@
     jetbrains.rust-rover
     rustup
     lldb
+    plantuml
     # languages
     go
     # yak shaving
@@ -283,6 +283,10 @@
     kdePackages.kdenlive
     davinci-resolve
     obs-studio
+    # gaming/modding
+    steam
+    dotnet-sdk
+    jetbrains.rider
     # drivers
     mesa # graphics drivers
     framework-tool
@@ -291,6 +295,18 @@
     moonlight-qt # open source option; works with TailScale
   ];
 
+
+  # Docker
+  virtualisation.docker.enable = true;
+
+  # Steam config
+  programs.steam = {
+    enable = true;
+    remotePlay.openFirewall = true; # Open ports in the firewall for Steam Remote Play
+    dedicatedServer.openFirewall = true; # Open ports in the firewall for Source Dedicated Server
+    localNetworkGameTransfers.openFirewall = true; # Open ports in the firewall for Steam Local Network Game Transfers
+  };
+  
   fonts = {
     packages = with pkgs; [
       nerd-fonts.terminess-ttf
@@ -354,6 +370,7 @@
   # Required for Polkit and D-Bus permissions
   #  security.polkit.enable = true;
 }
+
 
 # Notes
 # libvpl # for extended graphics support; broke xrandr for me...
