@@ -161,3 +161,10 @@
 
 ;; Better debugging
 (use-package! dape)   
+
+;; plantuml
+(setq plantuml-jar-path "/run/current-system/sw/lib/plantuml.jar")
+(setq plantuml-default-exec-mode 'jar)
+
+(setq plantuml-executable-path "/run/current-system/sw/bin/plantuml")
+(setq plantuml-default-exec-mode 'executable)
