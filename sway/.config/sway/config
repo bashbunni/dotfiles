@@ -39,6 +39,10 @@ bindsym XF86AudioLowerVolume exec --no-startup-id pactl set-sink-volume @DEFAULT
 bindsym XF86AudioMute exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ toggle && $refresh_i3status
 bindsym XF86AudioMicMute exec --no-startup-id pactl set-source-mute @DEFAULT_SOURCE@ toggle && $refresh_i3status
 
+# Brightness controls.
+bindsym XF86MonBrightnessUp exec brightnessctl s +5%
+bindsym XF86MonBrightnessDown exec brightnessctl s 5%-
+
 # Use Mouse+$mod to drag floating windows to their wanted position
 floating_modifier $mod
 
@@ -170,13 +174,6 @@ mode "resize" {
         bindsym Escape mode "default"
         bindsym $mod+r mode "default"
 }
-
-corner_radius 10
-blur enable
-blur_passes 2
-blur_radius 2
-layer_effects "waybar" "blur enable; shadows enable; corner_radius 6"
-
 bindsym $mod+r mode "resize"
 
 # class                 border  bground text    indicator child_border
@@ -192,8 +189,8 @@ client.background       #F8F8F2
 bindsym $mod+d exec --no-startup-id rofi -combi-modi window#drun -show combi -modi combi -show-icons
 bindsym $mod+g exec --no-startup-id rofi -show window
 
-exec emacs --daemon
-bindsym $mod+m exec ~/.config/emacs/bin/doom run
+# exec emacs --daemon
+bindsym F1 exec $HOME/.config/emacs/bin/doom emacs
 
 # manage monitors
 # workspace 1 output HDMI-A-2
@@ -214,9 +211,16 @@ smart_borders on
 gaps inner 5
 gaps outer 3
 default_border pixel 3
-font pango:"Terminess Nerd Font" Medium 20
+font pango:"Terminess Nerd Font" Medium 10
+
+# tap to click
+input type:touchpad {
+    tap enabled
+}
 
 # Run services.
+# auto rotate
+exec bash $HOME/.config/sway/auto-rotate.sh
 # exec waybar
 exec dbus-launch waybar
 # fix slow app startup time in Sway. e.g. files

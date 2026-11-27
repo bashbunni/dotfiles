@@ -2,7 +2,7 @@
     "layer": "top",
     "position": "top",
     "height": 20,
-    "modules-left": ["sway/workspaces"],
+    "modules-left": ["sway/workspaces", "sway/mode"],
     "modules-center": ["clock"],
     "modules-right": ["network", "battery", "pulseaudio", "custom/power", "custom/quit"],
 "sway/workspaces": {
@@ -47,7 +47,7 @@
             "warning": 30,
             "critical": 15
         },
-        "bat":"/org/freedesktop/UPower/devices/DisplayDevice",
+        "bat":"BAT1",
         "format": "{icon} {capacity}%",
         "format-charging": " {capacity}%",
         "format-plugged": " {capacity}%",
@@ -69,8 +69,8 @@
         "exec": "$HOME/.config/waybar/get_kbdlayout.sh"
     },
     "pulseaudio": {
-        "format": "{icon}    {volume}%",
-        "format-bluetooth": "{icon} {volume}%",
+        "format": "{icon}    {volume}% vol",
+        "format-bluetooth": "{icon} {volume}% vol",
         "format-muted": "",
         "format-icons": {
             "headphone": "",
