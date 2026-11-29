@@ -50,10 +50,6 @@
   networking.networkmanager.enable = true; # for internet
   services.blueman.enable = true; # for bluetooth
 
-  # TODO do I need this?
-  # Select between Gnome and Sway at Startup
-  #  services.xserver.displayManager.sessionPackages = with pkgs; [ sway ];
-
   # Enables Gnome Keyring to store secrets for applications. 
   services.gnome.gnome-keyring.enable = true;
 

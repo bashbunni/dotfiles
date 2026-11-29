@@ -1,1 +1,3 @@
 fish/.config/fish/env.fish
+fish/.config/fish/fish_variables
+fish/.config/fish/conf.d/*
