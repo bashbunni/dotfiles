@@ -4,12 +4,20 @@
 
 { config, pkgs, ... }:
 
-{
+let
+  unstable = import (builtins.fetchTarball
+    "https://github.com/NixOS/nixpkgs/tarball/nixos-unstable")
+    { config = config.nixpkgs.config; };
+in {
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
     ./organice.nix
     ./wow.nix
+    ./sway.nix
+    ./etherpad.nix
+    ./github-copilot-cli.nix
+    <agenix/modules/age.nix>
   ];
 
   # Bootloader.
@@ -17,9 +25,10 @@
   boot.loader.efi.canTouchEfiVariables = true;
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
-  systemd.sleep.extraConfig = ''
-    MemorySleepMode=s2idle
-  '';
+# TODO do I still need this? seems no longer supported
+#  systemd.sleep.extraConfig = ''
+#    MemorySleepMode=s2idle
+#  '';
 
   services.xserver.displayManager.setupCommands = ''
       LEFT='DP-1'
@@ -83,13 +92,13 @@
 
   programs.i3lock.enable = true; # default i3 screen locker
 
-  nixpkgs.config = {
-    packageOverrides = pkgs: rec {
-      polybar = pkgs.polybar.override {
-        i3Support = true;
-      };
-    };
-  };
+#  nixpkgs.config = {
+#    packageOverrides = pkgs: rec {
+#      polybar = pkgs.polybar.override {
+#        i3Support = true;
+#      };
+#    };
+#  };
 
   environment.sessionVariables = rec {
     XDG_CACHE_HOME = "$HOME/.cache";
@@ -168,6 +177,7 @@
       "networkmanager"
       "wheel"
       "docker"
+      "users"
     ];
     shell = pkgs.fish;
   };
@@ -180,6 +190,7 @@
       "networkmanager"
       "wheel"
       "docker"
+      "users"
     ];
     shell = pkgs.fish;
   };
@@ -199,17 +210,24 @@
   };
 
   # Allow unfree packages
-  nixpkgs.config.allowUnfree = true;
-  nixpkgs.config.permittedInsecurePackages = [
-    "broadcom-sta-6.30.223.271-57-6.12.41"
-  ];
+  nixpkgs.config = {
+    allowUnfree = true;
+    packageOverrides = pkgs: {
+      unstable = import <nixos-unstable> {
+        config = config.nixpkgs.config;
+      };
+    };
+    permittedInsecurePackages = [
+      "broadcom-sta-6.30.223.271-57-6.12.41"
+    ];
+  };
 
   # Use emacs overlay. Required for Emacs 28+.
   # Use a commit SHA for a specific commit to prevent overlay rebuild every time (can be very long).
   nixpkgs.overlays = [
     (import (
       builtins.fetchTarball {
-        url = "https://github.com/nix-community/emacs-overlay/archive/87181272bf633bbc9f19a8aa8662833940bf18ed.tar.gz";
+        url = "https://github.com/nix-community/emacs-overlay/archive/eca2de8faf1df816fe4f342c7dfb5ca5381d4ca1.tar.gz";
       }
     ))
   ];
@@ -225,7 +243,6 @@
     discord
     brave
     chromium
-    flameshot
     kitty
     fish
     emacs
@@ -248,6 +265,13 @@
     # make packages available to emacsclient (see nixos wiki's emacs docs)
     emacsPackages.pbcopy
     emacsPackages.vterm
+    emacsPackages.org-present
+    emacsPackages.calfw-org
+    # etherpad
+    emacsPackages.etherpad
+    unstable.etherpad-lite
+    (pkgs.callPackage <agenix/pkgs/agenix.nix> {}) # secret encryptpion for nix
+    pkgs.compose2nix
     libvterm
     libtool
     gcc
@@ -286,7 +310,6 @@
     # gaming/modding
     steam
     dotnet-sdk
-    jetbrains.rider
     # drivers
     mesa # graphics drivers
     framework-tool
@@ -296,8 +319,10 @@
   ];
 
 
-  # Docker
-  virtualisation.docker.enable = true;
+  # Docker; using podman instead for container2nix
+  virtualisation.docker.enable = false;
+  virtualisation.podman.dockerCompat = true;
+  virtualisation.podman.enable = true;
 
   # Steam config
   programs.steam = {
@@ -341,7 +366,7 @@
   # enable firmware update manager daemon.
   services.fwupd.enable = true;
   # Enable the OpenSSH daemon.
-  # services.openssh.enable = true;
+  services.openssh.enable = true;
 
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];
@@ -369,6 +394,16 @@
 
   # Required for Polkit and D-Bus permissions
   #  security.polkit.enable = true;
+
+  # SSH Stuff
+  age.identityPaths = [ "/home/bashbunni/.ssh/id_ed25519" "/var/lib/persistent/host" ];
+
+  age.secrets.etherpad = { 
+    file = "/home/bashbunni/secrets/etherpad.age";
+    owner = "root";
+    group = "users";
+    mode = "0440";
+  };
 }
 
 
