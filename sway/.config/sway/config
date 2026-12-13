@@ -5,9 +5,8 @@
 set $mod Mod4
 
 # R: Use flameshot instead of i3-scrot. Print to capture a screenshot with the UI, mod+Print to capture screen
-bindsym Print exec --no-startup-id flameshot gui
-bindsym $mod+Print --release exec --no-startup-id flameshot screen
-bindsym $mod+F4 exec --no-startup-id flameshot gui
+# bindsym $mod+Print --release exec --no-startup-id flameshot screen
+bindsym $mod+F4 --release exec grimshot copy area
 
 # https://nardifairuz.wordpress.com/2019/06/25/using-i3-with-multiple-monitors/
 

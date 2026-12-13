@@ -15,8 +15,12 @@
     pipewire # screen sharing
     mako # notification utility
     mawk
+    # screenshotting
+    slurp
+    grim # req for flameshot on wayland
+    sway-contrib.grimshot
   ];
-
+ 
   programs.sway = {
     enable = true;
     package = pkgs.swayfx; # use swayfx package
