@@ -13,6 +13,22 @@ window#waybar {
   color: #EA3AE9;
 }
 
+#pulseaudio {
+  margin: 3px 0px;
+  padding: 3px 10px;
+  border-top-left-radius: 10px;
+  border-bottom-left-radius: 10px;
+  background: #1d1f21;
+  color: #c5c8c6;
+}
+
+#cava {
+  margin: 3px 0px;
+  color: #EA3AE9;
+  background: #1d1f21;
+  letter-spacing: 4px;
+}
+
 #battery {
   margin: 3px 0px;
   background: #1d1f21;
@@ -63,18 +79,9 @@ window#waybar {
   color: #c5c8c6;
 }
 
-#pulseaudio {
-  margin: 3px 0px 3px 0px;
-  padding: 3px 10px 3px 3px;
+#network, #bluetooth {
   background: #1d1f21;
   color: #c5c8c6;
-}
-
-#network {
-  background: #1d1f21;
-  color: #c5c8c6;
-  margin: 3px 0px 3px 3px;
+  margin: 3px 0px;
   padding: 3px 10px;
-  border-top-left-radius: 10px;
-  border-bottom-left-radius: 10px;
 }

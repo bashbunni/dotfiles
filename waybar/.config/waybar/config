@@ -1,10 +1,10 @@
 {
     "layer": "top",
     "position": "top",
-    "height": 20,
+    "height": 15,
     "modules-left": ["sway/workspaces", "sway/mode"],
     "modules-center": ["clock"],
-    "modules-right": ["network", "battery", "pulseaudio", "custom/power", "custom/quit"],
+    "modules-right": ["pulseaudio", "cava", "bluetooth", "battery", "network", "custom/power", "custom/quit"],
 "sway/workspaces": {
     "disable-scroll": true,
     "format": "{icon}",
@@ -20,7 +20,7 @@
     "9": "",
     "10": "",
     "urgent": "",
-    "focused": "",
+    "focused": "󰇥",
     "default": ""
     },
     "persistent_workspaces": {
@@ -90,5 +90,28 @@
         "format": "  ",
         "on-click": "exec loginctl terminate-user $USER",
         "tooltip": false
-    }
+    },
+    "bluetooth": {
+	"format": " {status}",
+	"format-connected": " {device_alias}",
+	"format-connected-battery": " {device_alias} {device_battery_percentage}%",
+	// "format-device-preference": [ "device1", "device2" ], // preference list deciding the displayed device
+	"tooltip-format": "{controller_alias}\t{controller_address}\n\n{num_connections} connected",
+	"tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{num_connections} connected\n\n{device_enumerate}",
+	"tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+	"tooltip-format-enumerate-connected-battery": "{device_alias}\t{device_address}\t{device_battery_percentage}%",
+        "on-click": "blueman-manager"
+    },
+  "cava": {
+    "framerate": 30,
+    "bars": 4,
+    "stereo": false,
+    "source": "auto",
+    "method": "pipewire",
+    "bar_delimiter": 59,
+    "delay": 4,
+    "noise_reduction": 0.9,
+    "sensitivity": 1,
+    "format-icons": ["▁", "▂", "▃", "▄", "▅", "▆", "▇"]
+  }
 }
